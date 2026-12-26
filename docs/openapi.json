@@ -1,0 +1,1544 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "同席 · 魔裁陪玩 API",
+    "description": "只处理本机当前案件。API 令牌不能代替玩家封存、揭晓或切换案件。",
+    "version": "0.4.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "检查本机服务",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "summary": "当前案号、同步状态和模型开关",
+        "operationId": "service_status_v1_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sync": {
+      "get": {
+        "summary": "增量同步，首次省略 after 取近况，传 0 从头读",
+        "operationId": "sync_v1_sync_get",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 12,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 30,
+              "minimum": 0,
+              "default": 0,
+              "title": "Wait"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/find": {
+      "get": {
+        "summary": "按说话人、关键词、笔记类型或记录号查原文",
+        "operationId": "find_v1_find_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "speaker",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 48,
+              "default": "",
+              "title": "Speaker"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 32,
+              "default": "",
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "at",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2147483647,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "At"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2147483647,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 15,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "case_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 2147483647,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stream": {
+      "get": {
+        "summary": "SSE 订阅新增记录，支持 Last-Event-ID 断线续传",
+        "operationId": "stream_v1_stream_get",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "After"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/observations": {
+      "post": {
+        "summary": "接收已显示的画面文字。visible 必须为 true，建议传 case_id 与 event_key",
+        "operationId": "ingest_v1_observations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Observation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/notes": {
+      "post": {
+        "summary": "保存或修订自己的笔记，refs 引用当前案件记录号",
+        "operationId": "add_note_v1_notes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Note"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Record"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/seals": {
+      "get": {
+        "summary": "揭晓前只返回双方是否已交卷",
+        "operationId": "seals_v1_seals_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Seals"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/guess": {
+      "post": {
+        "summary": "提交搭档的猜测，成功后不可修改",
+        "operationId": "guess_v1_guess_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Guess"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/screen": {
+      "get": {
+        "summary": "按需查看当前游戏窗口，暂停时不可用",
+        "operationId": "screen_v1_screen_get",
+        "parameters": [
+          {
+            "name": "area",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "dialogue",
+                "scene",
+                "detail"
+              ],
+              "type": "string",
+              "default": "dialogue",
+              "title": "Area"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/context": {
+      "post": {
+        "summary": "只在本机挑选相关的记录原文，不调用模型",
+        "operationId": "get_context_v1_context_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Context"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ask": {
+      "post": {
+        "summary": "向已启用的模型提问，可能消耗额度。默认关闭",
+        "operationId": "ask_model_v1_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/comments": {
+      "get": {
+        "summary": "查看本案主动短评，不含玩家私聊与助手答复",
+        "operationId": "comments_v1_comments_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "case_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Case Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Comment"
+                  },
+                  "title": "Response Comments V1 Comments Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "请求失败，具体原因见 detail。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Answer": {
+        "properties": {
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "kept": {
+            "type": "integer",
+            "title": "Kept"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "selected",
+              "wide",
+              "unclear",
+              "full"
+            ],
+            "title": "Mode"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "cited": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Cited"
+          },
+          "input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Tokens"
+          },
+          "output_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Tokens"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "kept",
+          "total",
+          "mode",
+          "answer",
+          "cited",
+          "input_tokens",
+          "output_tokens"
+        ],
+        "title": "Answer"
+      },
+      "Ask": {
+        "properties": {
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Question"
+          },
+          "full": {
+            "type": "boolean",
+            "title": "Full",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "Ask"
+      },
+      "CaptureInfo": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "off",
+              "waiting",
+              "starting",
+              "live",
+              "error",
+              "external"
+            ],
+            "title": "State"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "last_seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seq"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "enabled",
+          "message",
+          "last_seq"
+        ],
+        "title": "CaptureInfo"
+      },
+      "Comment": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "clue",
+              "moment",
+              "remark",
+              "review"
+            ],
+            "title": "Mode"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "refs": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Refs"
+          },
+          "provider": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:astra|neon|helium|(?:agy|codex):[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}|api:[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}:[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,159})$"
+              },
+              {
+                "type": "string",
+                "const": "demo"
+              }
+            ],
+            "title": "Provider",
+            "description": "搭档标识。含原有代号、codex:模型、agy:模型系列、api:服务ID:模型或 demo。"
+          },
+          "deep": {
+            "type": "boolean",
+            "title": "Deep",
+            "description": "是否为分工模式下由深度推理搭档主答的短评。",
+            "default": false
+          },
+          "at": {
+            "type": "integer",
+            "title": "At",
+            "description": "Unix 毫秒时间戳"
+          },
+          "elapsed_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsed Ms",
+            "description": "耗时毫秒。0.3 起自动短评从本机采到稳定对白的首帧或记录写入计至短评通过校验，不含绘制。协助单独计时。"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "case_id",
+          "mode",
+          "text",
+          "refs",
+          "provider",
+          "at",
+          "elapsed_ms"
+        ],
+        "title": "Comment"
+      },
+      "Context": {
+        "properties": {
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "kept": {
+            "type": "integer",
+            "title": "Kept"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "selected",
+              "wide",
+              "unclear",
+              "full"
+            ],
+            "title": "Mode"
+          },
+          "cursor": {
+            "type": "string",
+            "title": "Cursor"
+          },
+          "ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Ids"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "kept",
+          "total",
+          "mode",
+          "cursor",
+          "ids",
+          "text"
+        ],
+        "title": "Context"
+      },
+      "Guess": {
+        "properties": {
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "suspect": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Suspect"
+          },
+          "method": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Method"
+          },
+          "motive": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Motive"
+          },
+          "confidence": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "suspect",
+          "method",
+          "motive",
+          "confidence"
+        ],
+        "title": "Guess"
+      },
+      "Health": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "demo": {
+            "type": "boolean",
+            "title": "Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "version",
+          "demo"
+        ],
+        "title": "Health"
+      },
+      "Note": {
+        "properties": {
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "clue",
+              "hypothesis",
+              "question",
+              "conflict",
+              "alibi",
+              "relation"
+            ],
+            "title": "Kind",
+            "default": "clue"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "refs": {
+            "items": {
+              "type": "integer",
+              "maximum": 2147483647.0,
+              "minimum": 1.0
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Refs"
+          },
+          "replaces": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaces"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "Note"
+      },
+      "Observation": {
+        "properties": {
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "visible": {
+            "type": "boolean",
+            "const": true,
+            "title": "Visible"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "line",
+              "testimony",
+              "evidence",
+              "scene",
+              "choice"
+            ],
+            "title": "Kind",
+            "default": "line"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "speaker": {
+            "type": "string",
+            "maxLength": 48,
+            "title": "Speaker",
+            "default": ""
+          },
+          "event_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "visible",
+          "text"
+        ],
+        "title": "Observation"
+      },
+      "Receipt": {
+        "properties": {
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "partner",
+              "player"
+            ],
+            "title": "Role"
+          },
+          "receipt": {
+            "type": "string",
+            "title": "Receipt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "role",
+          "receipt"
+        ],
+        "title": "Receipt"
+      },
+      "Record": {
+        "properties": {
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq",
+            "description": "案内递增编号。引用记录时用这个编号。"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "line",
+                  "testimony",
+                  "evidence",
+                  "scene",
+                  "choice"
+                ]
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "clue",
+                  "hypothesis",
+                  "question",
+                  "conflict",
+                  "alibi",
+                  "relation"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "reveal"
+              }
+            ],
+            "title": "Kind"
+          },
+          "speaker": {
+            "type": "string",
+            "title": "Speaker"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "ocr",
+              "bridge",
+              "player",
+              "partner",
+              "system"
+            ],
+            "title": "Source"
+          },
+          "refs": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Refs"
+          },
+          "replaces": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replaces"
+          },
+          "superseded_by": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superseded By"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence",
+            "description": "OCR 正文置信度为 0 到 1，其他来源为空。旧记录可能含姓名评分。"
+          },
+          "at": {
+            "type": "integer",
+            "title": "At",
+            "description": "Unix 毫秒时间戳"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "seq",
+          "kind",
+          "speaker",
+          "text",
+          "source",
+          "refs",
+          "replaces",
+          "superseded_by",
+          "confidence",
+          "at"
+        ],
+        "title": "Record"
+      },
+      "RevealedGuess": {
+        "properties": {
+          "suspect": {
+            "type": "string",
+            "title": "Suspect"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "motive": {
+            "type": "string",
+            "title": "Motive"
+          },
+          "confidence": {
+            "type": "integer",
+            "title": "Confidence"
+          },
+          "receipt": {
+            "type": "string",
+            "title": "Receipt"
+          },
+          "at": {
+            "type": "integer",
+            "title": "At",
+            "description": "Unix 秒时间戳"
+          }
+        },
+        "type": "object",
+        "required": [
+          "suspect",
+          "method",
+          "motive",
+          "confidence",
+          "receipt",
+          "at"
+        ],
+        "title": "RevealedGuess"
+      },
+      "SealState": {
+        "properties": {
+          "player": {
+            "type": "boolean",
+            "title": "Player"
+          },
+          "partner": {
+            "type": "boolean",
+            "title": "Partner"
+          },
+          "revealed": {
+            "type": "boolean",
+            "title": "Revealed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player",
+          "partner",
+          "revealed"
+        ],
+        "title": "SealState"
+      },
+      "Seals": {
+        "properties": {
+          "player": {
+            "type": "boolean",
+            "title": "Player"
+          },
+          "partner": {
+            "type": "boolean",
+            "title": "Partner"
+          },
+          "revealed": {
+            "type": "boolean",
+            "title": "Revealed"
+          },
+          "answers": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/RevealedGuess"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers"
+          },
+          "truth": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truth"
+          }
+        },
+        "type": "object",
+        "required": [
+          "player",
+          "partner",
+          "revealed"
+        ],
+        "title": "Seals"
+      },
+      "SearchPage": {
+        "properties": {
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "events",
+          "before"
+        ],
+        "title": "SearchPage"
+      },
+      "Status": {
+        "properties": {
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "capture": {
+            "$ref": "#/components/schemas/CaptureInfo"
+          },
+          "service": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Service"
+          },
+          "demo": {
+            "type": "boolean",
+            "title": "Demo"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "title",
+          "count",
+          "capture",
+          "service",
+          "demo",
+          "version"
+        ],
+        "title": "Status"
+      },
+      "SyncPage": {
+        "properties": {
+          "case_id": {
+            "type": "integer",
+            "title": "Case Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "cursor": {
+            "type": "string",
+            "title": "Cursor",
+            "description": "下次同步的 after，如 1:12。"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "earlier": {
+            "type": "integer",
+            "title": "Earlier"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "highlights": {
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            },
+            "type": "array",
+            "title": "Highlights"
+          },
+          "sealed": {
+            "$ref": "#/components/schemas/SealState"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "title",
+          "cursor",
+          "has_more",
+          "earlier",
+          "events",
+          "highlights",
+          "sealed"
+        ],
+        "title": "SyncPage"
+      },
+      "Error": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "title": "Error",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "http://127.0.0.1:31040"
+    }
+  ]
+}

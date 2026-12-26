@@ -1,0 +1,27 @@
+{
+  "apis": {
+    "my-chat": {
+      "label": "我的聊天接口",
+      "protocol": "openai-chat-completions",
+      "baseUrl": "https://api.example.invalid/v1",
+      "path": "/chat/completions",
+      "modelsPath": "/models",
+      "model": "my-chat-model",
+      "chatModels": [
+        "my-chat-model",
+        "my-reasoning-model"
+      ],
+      "keyEnv": "MY_CHAT_API_KEY"
+    },
+    "my-google": {
+      "label": "我的 Google 接口",
+      "protocol": "google-generate-content",
+      "baseUrl": "https://google.example.invalid/v1beta",
+      "path": "/models/{model}:generateContent",
+      "modelsPath": "/models",
+      "apiKeyHeader": "x-goog-api-key",
+      "model": "my-google-model",
+      "keyEnv": "MY_GOOGLE_API_KEY"
+    }
+  }
+}

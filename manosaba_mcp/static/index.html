@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>同席 · 魔裁陪玩</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/companion.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<div id="access" class="access">
+  <img src="/static/mark.svg" width="74" alt="">
+  <h1>同席</h1>
+  <p id="accessInfo" role="status">正在连接本机案件库…</p>
+</div>
+<div class="shell" id="app" hidden>
+  <aside class="rail">
+    <div class="brand">
+      <img src="/static/mark.svg" width="53" height="58" alt="">
+      <div><strong>同席</strong><span>魔裁陪玩手记</span></div>
+    </div>
+    <div class="ornament"><i></i></div>
+    <div class="case-box">
+      <small>当前案件</small>
+      <button class="case-picker" data-action="cases"><span id="caseTitle">初见</span><i data-icon="chevron"></i></button>
+    </div>
+    <nav aria-label="手记导航">
+      <button data-view="journal" class="active"><i data-icon="book"></i><span>现场笔录</span><em id="eventN"></em></button>
+      <button data-view="people"><i data-icon="people"></i><span>人物证词</span></button>
+      <button data-view="notes"><i data-icon="file"></i><span>案件笔记</span><em id="noteN"></em></button>
+      <button data-view="seal"><i data-icon="mail"></i><span>密封推理</span><b id="sealDot" hidden></b></button>
+    </nav>
+    <div class="rail-etching" aria-hidden="true"></div>
+    <div class="rail-bottom">
+      <button data-action="settings"><i data-icon="tune"></i>识别设置</button>
+      <button data-action="connect"><i data-icon="plug"></i>MCP 与 API</button>
+      <a href="/ui/export" download><i data-icon="download"></i>导出手记</a>
+    </div>
+  </aside>
+  <main>
+    <header class="toolbar">
+      <button class="mobile-case" data-action="cases"><img src="/static/mark.svg" alt="" width="30"><span></span><i data-icon="chevron"></i></button>
+      <div class="status"><b id="stateDot"></b><span id="stateLabel"></span><span id="stateHint"></span></div>
+      <div class="toolbar-actions">
+        <button class="icon-button mobile-only" aria-label="更多操作" data-action="more"><i data-icon="dots"></i></button>
+        <button class="button companion-button" data-action="companion" id="companionBtn" aria-label="实时陪玩"><i data-icon="chat"></i><span>实时陪玩</span></button>
+        <button class="icon-button pause-party" data-action="pause-party" id="quickPause" aria-label="只暂停陪玩" title="暂停陪玩，保留对白同步" hidden><i data-icon="pause"></i></button>
+        <button class="button subtle" data-action="look" id="lookBtn"><i data-icon="eye"></i><span>查看画面</span></button>
+        <button class="button primary" data-action="watch" id="watchBtn"><i data-icon="play"></i>开始同步</button>
+      </div>
+    </header>
+    <div class="spread">
+      <section class="page">
+        <div class="page-head">
+          <div><div class="folio" id="folio"></div><h1 id="pageTitle">现场笔录</h1></div>
+          <div class="page-actions" id="pageActions"></div>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="pagescroll" id="timeline" tabindex="0" aria-label="案件内容"></div>
+        <div class="footer" id="footer"></div>
+      </section>
+      <aside class="margin">
+        <section id="companionNote" hidden aria-live="polite"></section>
+        <div class="margin-head"><h2><i data-icon="pin"></i>案头便笺</h2><button class="icon-button" data-action="note" aria-label="新建笔记"><i data-icon="plus"></i></button></div>
+        <div class="sticky" id="sidebarNotes"></div>
+        <div class="discuss">
+          <div class="ornament"><i></i></div>
+          <button class="button outline full" data-action="discuss" id="packetBtn"><i data-icon="copy"></i>整理原文</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-button" data-action="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="modalBody"></div>
+  <div class="dialog-error" role="alert" id="formError" hidden></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

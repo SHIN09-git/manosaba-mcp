@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-26",
+  "platform": "Windows",
+  "connection": "subscription, ready before onset",
+  "settle_ms": 380,
+  "nominal_capture_interval_ms": 100,
+  "series": {
+    "game_before": "Steam 2560×1440, 0.3.3, single-line trigger for timing only",
+    "game_after": "Steam 2560×1440, 0.3.3 + advance icon fix shipped in 0.3.4, same trigger",
+    "fixture": "1920×1080 synthetic input, 0.3.3, automatic, offscreen overlay",
+    "fixture_short_profile": "1920×1080 synthetic input, 0.3.3 + icon fix, temporary shorter profile, automatic, offscreen overlay"
+  },
+  "elapsed_s": "Cumulative from first captured strokes (game) or full frame swap (fixture). screen = DwmFlush after the first body glyph. connection_s is separate.",
+  "tokens": "Per-turn CLI counters, total = input + output. reasoning_in_output is a subset reported by the CLI.",
+  "items": [
+    {
+      "sample": "开场第一句",
+      "series": "game_before",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "input_lines": 1,
+      "reply_chars": 19,
+      "connection_s": 5.2319,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.2234,
+        "stable": 1.8899,
+        "ocr": 2.6679,
+        "send": 2.6927,
+        "first_delta": 4.8884,
+        "first_chinese_delta": 4.8884,
+        "complete": 5.8847,
+        "accepted": 5.9153,
+        "paint": 5.9474,
+        "screen": 5.9547,
+        "full": 6.5699
+      },
+      "tokens": {
+        "input": 340,
+        "cached_in_input": 0,
+        "output": 23,
+        "reasoning_in_output": 0,
+        "total": 363
+      }
+    },
+    {
+      "sample": "开场第一句",
+      "series": "game_before",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "input_lines": 1,
+      "reply_chars": 24,
+      "connection_s": 7.208,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.2234,
+        "stable": 1.8899,
+        "ocr": 2.6845,
+        "send": 2.7147,
+        "first_delta": 11.2617,
+        "first_chinese_delta": 11.2617,
+        "complete": 11.3379,
+        "accepted": 11.3685,
+        "paint": 11.4028,
+        "screen": 11.4091,
+        "full": 12.1086
+      },
+      "tokens": {
+        "input": 830,
+        "cached_in_input": 0,
+        "output": 817,
+        "reasoning_in_output": 795,
+        "total": 1647
+      }
+    },
+    {
+      "sample": "开场第一句",
+      "series": "game_after",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "input_lines": 1,
+      "reply_chars": 18,
+      "connection_s": 4.5198,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.1113,
+        "stable": 0.1113,
+        "ocr": 1.2252,
+        "send": 1.25,
+        "first_delta": 3.3973,
+        "first_chinese_delta": 3.3974,
+        "complete": 4.0583,
+        "accepted": 4.097,
+        "paint": 4.1513,
+        "screen": 4.1605,
+        "full": 4.6936
+      },
+      "tokens": {
+        "input": 340,
+        "cached_in_input": 0,
+        "output": 23,
+        "reasoning_in_output": 0,
+        "total": 363
+      }
+    },
+    {
+      "sample": "开场第一句",
+      "series": "game_after",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "input_lines": 1,
+      "reply_chars": 26,
+      "connection_s": 7.7483,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.1113,
+        "stable": 0.1113,
+        "ocr": 1.2391,
+        "send": 1.2768,
+        "first_delta": 6.8437,
+        "first_chinese_delta": 6.8437,
+        "complete": 7.6035,
+        "accepted": 7.6324,
+        "paint": 7.6678,
+        "screen": 7.6721,
+        "full": 8.4994
+      },
+      "tokens": {
+        "input": 830,
+        "cached_in_input": 0,
+        "output": 423,
+        "reasoning_in_output": 400,
+        "total": 1253
+      }
+    },
+    {
+      "sample": "拆掉的钟芯",
+      "series": "fixture",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "input_lines": 3,
+      "reply_chars": 19,
+      "connection_s": 6.2808,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0459,
+        "ocr": 0.5344,
+        "send": 0.5613,
+        "first_delta": 2.2894,
+        "first_chinese_delta": 2.5518,
+        "complete": 3.2163,
+        "accepted": 3.2457,
+        "paint": 3.2732,
+        "screen": 3.2765,
+        "full": 3.8193
+      },
+      "tokens": {
+        "input": 401,
+        "cached_in_input": 0,
+        "output": 26,
+        "reasoning_in_output": 0,
+        "total": 427
+      }
+    },
+    {
+      "sample": "拆掉的钟芯",
+      "series": "fixture",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "input_lines": 3,
+      "reply_chars": 28,
+      "connection_s": 9.6854,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0156,
+        "ocr": 0.5052,
+        "send": 0.5262,
+        "first_delta": 8.8389,
+        "first_chinese_delta": 8.8389,
+        "complete": 9.2709,
+        "accepted": 9.2988,
+        "paint": 9.3203,
+        "screen": 9.3223,
+        "full": 10.1989
+      },
+      "tokens": {
+        "input": 884,
+        "cached_in_input": 0,
+        "output": 847,
+        "reasoning_in_output": 818,
+        "total": 1731
+      }
+    },
+    {
+      "sample": "旧书店的合影",
+      "series": "fixture",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "input_lines": 3,
+      "reply_chars": 28,
+      "connection_s": 7.5765,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0425,
+        "ocr": 0.5091,
+        "send": 0.5333,
+        "first_delta": 8.876,
+        "first_chinese_delta": 9.0023,
+        "complete": 9.18,
+        "accepted": 9.2082,
+        "paint": 9.2315,
+        "screen": 9.2339,
+        "full": 10.1004
+      },
+      "tokens": {
+        "input": 869,
+        "cached_in_input": 0,
+        "output": 816,
+        "reasoning_in_output": 786,
+        "total": 1685
+      }
+    },
+    {
+      "sample": "旧书店的合影",
+      "series": "fixture",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "input_lines": 3,
+      "reply_chars": 17,
+      "connection_s": 4.3524,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0525,
+        "ocr": 0.5201,
+        "send": 0.5437,
+        "first_delta": 2.2977,
+        "first_chinese_delta": 2.5343,
+        "complete": 2.7857,
+        "accepted": 2.8142,
+        "paint": 2.8329,
+        "screen": 2.8356,
+        "full": 3.3455
+      },
+      "tokens": {
+        "input": 383,
+        "cached_in_input": 0,
+        "output": 24,
+        "reasoning_in_output": 0,
+        "total": 407
+      }
+    },
+    {
+      "sample": "小奶猫",
+      "series": "fixture",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "input_lines": 3,
+      "reply_chars": 14,
+      "connection_s": 4.4356,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.015,
+        "ocr": 0.4824,
+        "send": 0.5066,
+        "first_delta": 2.3914,
+        "first_chinese_delta": 2.6601,
+        "complete": 3.3585,
+        "accepted": 3.3889,
+        "paint": 3.4124,
+        "screen": 3.4152,
+        "full": 3.8351
+      },
+      "tokens": {
+        "input": 384,
+        "cached_in_input": 0,
+        "output": 23,
+        "reasoning_in_output": 0,
+        "total": 407
+      }
+    },
+    {
+      "sample": "小奶猫",
+      "series": "fixture",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "input_lines": 3,
+      "reply_chars": 24,
+      "connection_s": 7.2312,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0794,
+        "ocr": 0.5615,
+        "send": 0.5874,
+        "first_delta": 10.8665,
+        "first_chinese_delta": 10.8665,
+        "complete": 10.9691,
+        "accepted": 10.9994,
+        "paint": 11.0223,
+        "screen": 11.025,
+        "full": 11.742
+      },
+      "tokens": {
+        "input": 871,
+        "cached_in_input": 0,
+        "output": 1004,
+        "reasoning_in_output": 977,
+        "total": 1875
+      }
+    },
+    {
+      "sample": "停电后的电梯",
+      "series": "fixture",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "input_lines": 7,
+      "reply_chars": 32,
+      "connection_s": 6.7423,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0187,
+        "ocr": 0.5003,
+        "send": 0.523,
+        "first_delta": 14.1057,
+        "first_chinese_delta": 14.258,
+        "complete": 14.385,
+        "accepted": 14.4157,
+        "paint": 14.4378,
+        "screen": 14.4399,
+        "full": 15.4065
+      },
+      "tokens": {
+        "input": 928,
+        "cached_in_input": 0,
+        "output": 1547,
+        "reasoning_in_output": 1511,
+        "total": 2475
+      }
+    },
+    {
+      "sample": "停电后的电梯",
+      "series": "fixture",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "input_lines": 7,
+      "reply_chars": 19,
+      "connection_s": 4.1676,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0961,
+        "ocr": 0.5739,
+        "send": 0.5955,
+        "first_delta": 2.7984,
+        "first_chinese_delta": 2.7985,
+        "complete": 3.633,
+        "accepted": 3.6619,
+        "paint": 3.6798,
+        "screen": 3.684,
+        "full": 4.2435
+      },
+      "tokens": {
+        "input": 442,
+        "cached_in_input": 0,
+        "output": 26,
+        "reasoning_in_output": 0,
+        "total": 468
+      }
+    },
+    {
+      "sample": "拆掉的钟芯",
+      "series": "fixture_short_profile",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "input_lines": 3,
+      "reply_chars": 17,
+      "connection_s": 10.6537,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0078,
+        "ocr": 0.4921,
+        "send": 0.5226,
+        "first_delta": 9.6796,
+        "first_chinese_delta": 9.8091,
+        "complete": 10.2515,
+        "accepted": 10.2886,
+        "paint": 10.3209,
+        "screen": 10.3234,
+        "full": 10.8568
+      },
+      "tokens": {
+        "input": 841,
+        "cached_in_input": 0,
+        "output": 1028,
+        "reasoning_in_output": 1007,
+        "total": 1869
+      }
+    },
+    {
+      "sample": "小奶猫",
+      "series": "fixture_short_profile",
+      "model": "gemini-4-neon-high",
+      "effort": "high",
+      "input_lines": 3,
+      "reply_chars": 14,
+      "connection_s": 8.3327,
+      "elapsed_s": {
+        "onset": 0.0,
+        "full_line": 0.0,
+        "stable": 0.0883,
+        "ocr": 0.554,
+        "send": 0.5765,
+        "first_delta": 6.4115,
+        "first_chinese_delta": 6.4622,
+        "complete": 6.6158,
+        "accepted": 6.6453,
+        "paint": 6.6631,
+        "screen": 6.6658,
+        "full": 7.0861
+      },
+      "tokens": {
+        "input": 828,
+        "cached_in_input": 0,
+        "output": 495,
+        "reasoning_in_output": 476,
+        "total": 1323
+      }
+    }
+  ]
+}
